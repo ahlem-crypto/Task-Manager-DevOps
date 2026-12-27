@@ -23,7 +23,7 @@ def main():
         if choice == "1":
             title = input("Task title: ")
             description = input("Description: ")
-            tasks = add_task(tasks, title, description)
+            add_task(tasks, title, description)
             save_tasks(tasks)
 
         elif choice == "2":
