@@ -1,0 +1,24 @@
+name: Task Manager CD
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create ZIP package
+        run: |
+          zip -r task-manager.zip main.py task_manager tests requirements.txt README.md
+
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: task-manager-package
+          path: task-manager.zip
