@@ -1,3 +1,4 @@
+
 def update_task(tasks, task_id, title=None, description=None):
 
     task = next(
@@ -9,10 +10,8 @@ def update_task(tasks, task_id, title=None, description=None):
         raise ValueError(f"Task {task_id} was not found.")
 
     if title is not None:
-
         if not title.strip():
             raise ValueError("Task title cannot be empty.")
-
         task["title"] = title.strip()
 
     if description is not None:
@@ -30,6 +29,9 @@ def complete_task(tasks, task_id):
 
     if task is None:
         raise ValueError(f"Task {task_id} was not found.")
+
+    if task["completed"]:
+        raise ValueError("Task is already completed.")
 
     task["completed"] = True
 
